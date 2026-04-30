@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+<section class="card detail-card">
+  <div class="page-header">
+    <h1><%= train.trainName %></h1>
+    <div>
+      <a class="btn btn-secondary" href="/train/<%= train.id %>/edit">Edit</a>
+      <a class="btn btn-danger" href="/train/<%= train.id %>/delete">Delete</a>
+      <a class="btn" href="/train">Back</a>
+    </div>
+  </div>
+
+  <dl>
+    <dt>Train Name</dt>
+    <dd><%= train.trainName %></dd>
+
+    <dt>Time</dt>
+    <dd><%= train.time %></dd>
+
+    <dt>Seats Left</dt>
+    <dd><%= train.seatsLeft %></dd>
+
+    <dt>Created</dt>
+    <dd><%= train.createdAt.toLocaleString() %></dd>
+
+    <dt>Updated</dt>
+    <dd><%= train.updatedAt.toLocaleString() %></dd>
+  </dl>
+</section>
+<%- include('partials/footer') %>

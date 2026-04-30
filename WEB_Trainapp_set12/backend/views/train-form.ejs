@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+<section class="card form-card">
+  <h1><%= title %></h1>
+  <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+  <div class="alert alert-error">
+    <% errors.forEach(error => { %>
+    <p><%= error.msg %></p>
+    <% }) %>
+  </div>
+  <% } %>
+  <form action="<%= action %>" method="POST" class="form-grid">
+    <label>Train Name</label>
+    <input
+      type="text"
+      name="trainName"
+      required
+      value="<%= train.trainName || '' %>"
+      <%= train && train.id ? 'readonly' : '' %>
+    />
+
+    <label>Time</label>
+    <input type="text" name="time" required value="<%= train.time || '' %>" />
+
+    <label>Seats Left</label>
+    <input type="number" name="seatsLeft" required value="<%= train.seatsLeft || '' %>" />
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a class="btn btn-secondary" href="/train">Cancel</a>
+  </form>
+</section>
+<%- include('partials/footer') %>

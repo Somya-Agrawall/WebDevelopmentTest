@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Train App</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a class="brand" href="/train">TrainApp</a>
+      <div class="nav-right">
+        <% if (user) { %>
+        <span class="user-greeting">Hello, <%= user.name %></span>
+        <a class="btn" href="/logout">Logout</a>
+        <% } else { %>
+        <a class="btn" href="/login">Login</a>
+        <a class="btn btn-secondary" href="/register">Register</a>
+        <% } %>
+      </div>
+    </header>
+
+    <main class="container">
+      <% if (success_msg) { %>
+      <div class="alert alert-success"><%= success_msg %></div>
+      <% } %>
+      <% if (error_msg) { %>
+      <div class="alert alert-error"><%= error_msg %></div>
+      <% } %>
+      <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+      <% } %>
+
+      <%- body %>
+    </main>
+  </body>
+</html>
